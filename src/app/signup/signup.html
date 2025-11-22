@@ -1,0 +1,55 @@
+<div class="netflix-bg">
+  <div class="login-body">
+    <h2>Sign Up</h2> <form (ngSubmit)="onSignup()">
+      
+      <div class="input-container">
+        <input 
+          type="email" 
+          id="emailInput" 
+          [(ngModel)]="email" 
+          name="email" 
+          required
+          [class.has-content]="email !== ''"
+          (input)="errorMessage = ''"
+        >
+        <label for="emailInput">Email address</label>
+      </div>
+
+      <div class="input-container">
+        <input 
+          type="password" 
+          id="passInput" 
+          [(ngModel)]="password" 
+          name="password" 
+          required
+          [class.has-content]="password !== ''"
+          (input)="errorMessage = ''"
+        >
+        <label for="passInput">Password</label>
+      </div>
+
+      <div class="input-container">
+        <input 
+          type="password" 
+          id="confirmPass" 
+          [(ngModel)]="confirmPassword" 
+          name="confirmPassword" 
+          required
+          [class.has-content]="confirmPassword !== ''"
+          (input)="errorMessage = ''"
+        >
+        <label for="confirmPass">Confirm Password</label>
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button type="submit" class="netflix-button">Sign Up</button>
+
+    </form>
+
+    <div class="signup-now">
+      Already have an account? <a routerLink="/login">Sign in here</a>.
+    </div>
+    
+  </div>
+</div>

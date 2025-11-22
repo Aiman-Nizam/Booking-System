@@ -1,0 +1,120 @@
+<div class="admin-container">
+  
+  <header>
+    <h1>Admin Dashboard</h1>
+    <button (click)="logout()" class="logout-btn">Logout</button>
+  </header>
+
+  <div class="tabs">
+    <button (click)="activeTab = 'users'" [class.active]="activeTab === 'users'">Manage Users</button>
+    <button (click)="activeTab = 'bookings'" [class.active]="activeTab === 'bookings'">Manage Bookings</button>
+  </div>
+
+  <div *ngIf="activeTab === 'users'">
+    <div class="card add-user-section">
+    <h3>Tambah Pengguna / Admin Baru</h3>
+    <div class="form-row">
+      <input type="email" [(ngModel)]="newUser.email" placeholder="Email User Baru">
+      <input type="text" [(ngModel)]="newUser.password" placeholder="Password">
+      
+      <select [(ngModel)]="newUser.role">
+        <option value="user">User Biasa</option>
+        <option value="admin">Admin</option>
+      </select>
+      
+      <button (click)="addUser()" class="add-btn">Tambah</button>
+    </div>
+  </div>
+
+  <div class="card list-section">
+    <h3>Pangkalan Data Pengguna ({{ users.length }})</h3>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Email</th>
+          <th>Password</th>
+          <th>Role (Peranan)</th>
+          <th>Tindakan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.password }}</td> <td>
+            <span [class.badge-admin]="user.role === 'admin'" 
+                  [class.badge-user]="user.role !== 'admin'">
+              {{ user.role | uppercase }}
+            </span>
+          </td>
+          <td>
+            <button (click)="toggleAdmin(i)" class="action-btn role-btn">
+              {{ user.role === 'admin' ? 'Demote' : 'Make Admin' }}
+            </button>
+            <button (click)="deleteUser(i)" class="action-btn delete-btn">Buang</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="users.length === 0" class="empty-msg">Tiada pengguna didaftarkan.</p>
+  </div>
+  </div>
+  
+  <div *ngIf="activeTab === 'bookings'">
+    
+    <div class="card add-user-section">
+      <h3>Tempahan Manual (Admin Override)</h3>
+      <div class="form-row">
+        <input type="text" [(ngModel)]="newBooking.userEmail" placeholder="Email Pelanggan">
+        
+        <select [(ngModel)]="newBooking.roomType">
+           <option *ngFor="let r of roomTypes" [value]="r.name">{{ r.name }}</option>
+        </select>
+
+        <input type="date" [(ngModel)]="newBooking.checkIn" title="Check In">
+        <input type="date" [(ngModel)]="newBooking.checkOut" title="Check Out">
+        
+        <button (click)="addBookingByAdmin()" class="add-btn">Book Manual</button>
+      </div>
+    </div>
+
+    <div class="card list-section">
+      <h3>Senarai Semua Tempahan ({{ bookings.length }})</h3>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Pelanggan</th>
+            <th>Bilik</th>
+            <th>Tarikh</th>
+            <th>Harga</th>
+            <th>Status</th>
+            <th>Tindakan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let b of bookings; let i = index">
+            <td>{{ b.userEmail }}</td>
+            <td>
+              <span class="badge-room">{{ b.roomType }}</span>
+            </td>
+            <td>
+              {{ b.checkIn | date:'dd/MM' }} -> {{ b.checkOut | date:'dd/MM' }}
+            </td>
+            <td>RM {{ b.totalPrice }}</td>
+            <td>{{ b.status }}</td>
+            <td>
+              <button (click)="deleteBooking(i)" class="action-btn delete-btn">Cancel</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <p *ngIf="bookings.length === 0" class="empty-msg">Tiada tempahan buat masa ini.</p>
+    </div>
+  </div>
+
+</div>

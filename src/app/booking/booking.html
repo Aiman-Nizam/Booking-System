@@ -1,0 +1,44 @@
+<div class="booking-bg">
+  
+  <div class="navbar">
+    <div class="logo">HOTEL NETFLIX</div>
+    <div class="user-controls">
+      <span class="welcome-text">Hi, {{ currentUser?.email }}</span>
+      <button (click)="logout()" class="logout-btn">Sign Out</button>
+    </div>
+  </div>
+  
+  <div class="booking-card">
+    <h2>Tempah Bilik Anda</h2>
+
+    <form (ngSubmit)="onBook()">
+      
+      <div class="form-group">
+        <label>Jenis Bilik</label>
+        <select [(ngModel)]="selectedRoom" name="room" (change)="calculatePrice()">
+          <option *ngFor="let r of roomTypes" [value]="r.name">
+            {{ r.name }} (RM{{ r.price }}/malam)
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Check-In Date</label>
+        <input type="date" [(ngModel)]="checkInDate" name="checkIn" (change)="calculatePrice()">
+      </div>
+
+      <div class="form-group">
+        <label>Check-Out Date</label>
+        <input type="date" [(ngModel)]="checkOutDate" name="checkOut" (change)="calculatePrice()">
+      </div>
+
+      <div class="price-summary" *ngIf="totalPrice > 0">
+        <p>Tempoh: <strong>{{ totalDays }} Malam</strong></p>
+        <p class="total">Jumlah Harga: <strong>RM {{ totalPrice }}</strong></p>
+      </div>
+
+      <button type="submit" class="book-btn">Confirm Booking</button>
+      
+    </form>
+  </div>
+</div>
