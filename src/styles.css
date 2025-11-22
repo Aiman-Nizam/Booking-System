@@ -1,1 +1,7 @@
-/* You can add global styles to this file, and also import other style files */
+html, body {
+  margin: 0;           /* Buang jarak luar */
+  padding: 0;          /* Buang jarak dalam */
+  height: 100%;        /* Pastikan tinggi penuh */
+  width: 100%;         /* Pastikan lebar penuh */
+  overflow-x: hidden;  /* Elak scrollbar melintang */
+}
